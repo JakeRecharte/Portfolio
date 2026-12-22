@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { artPieces } from "@/content/art";
 import Reveal from "./Reveal";
+import ArtLightbox from "./ArtLightbox";
 
 /**
  * The art page's gallery: uncropped masonry, two columns on a phone and three
@@ -36,19 +36,7 @@ export default function ArtGallery() {
             <figure>
               <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]">
                 {piece.src ? (
-                  <Image
-                    src={piece.src}
-                    alt={piece.alt}
-                    width={piece.width}
-                    height={piece.height}
-                    /*
-                      The column count, told to the optimizer so it doesn't
-                      ship a 1600px file into a 300px column. Keep this in step
-                      with the `columns-*` classes above.
-                    */
-                    sizes="(min-width: 1024px) 33vw, 50vw"
-                    className="block h-auto w-full"
-                  />
+                  <ArtLightbox piece={piece} />
                 ) : (
                   /*
                     No file yet. The frame still reserves the piece's real
@@ -71,9 +59,6 @@ export default function ArtGallery() {
                   a stray "·" with nothing on one side of it, would read as a
                   rendering bug rather than as a missing date. */}
               <figcaption className="mt-3">
-                <span className="block text-sm font-medium text-white">
-                  {piece.title}
-                </span>
                 {(piece.year || piece.medium) && (
                   <span className="mt-1 block font-mono text-xs text-white/35">
                     {[piece.year, piece.medium].filter(Boolean).join(" · ")}

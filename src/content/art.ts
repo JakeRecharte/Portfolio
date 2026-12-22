@@ -12,9 +12,10 @@
  * Everything below either comes off the file or is marked as not known:
  *
  * - **`title`** is Jake's own filename, de-underscored. His naming, not mine.
- * - **`alt`** is written from looking at each piece, which CONTENT.md §7
- *   requires and §2.4 has precedent for (Apple Picker's copy is read off the
- *   repo because there was no other source).
+ * - **`alt` is blank (`""`) on every piece for now**, to be rewritten by
+ *   Jake. Tracked in https://github.com/JakeRecharte/Portfolio/issues/9,
+ *   which also holds the earlier descriptions. CONTENT.md §7 still wants real
+ *   alt text; an empty one makes screen readers skip the image.
  * - **`medium`** is read off the work the same way: uniform black linework,
  *   flat fills, no paper or canvas texture. Flagged for confirmation.
  * - **`year` is deliberately absent on every piece.** The file dates are
@@ -62,6 +63,7 @@ export type ArtPiece = {
   /**
    * Real alt text, written as content and not `"artwork"` (CONTENT.md §7).
    * Describe what is in the picture, for someone who cannot see it.
+   * Currently `""` on every piece, see issue #9.
    */
   alt: string;
 };
@@ -111,15 +113,16 @@ const cradledFortress = {
   src: "/art/cradled-fortress.png",
   width: 2160,
   height: 2160,
-  alt: "A pale yellow crescent moon, melting and dripping at its edges, holding a purple city in the curve of its arc: towers, arches, a flag and a crane reaching out over empty space. Four-pointed stars sit in the blue-grey background.",
+  alt: "",
 } satisfies ArtPiece;
 
 /** What `Header.tsx` renders as Jake's profile picture. */
 export const profilePicture = cradledFortress;
 
 /**
- * Eight pieces, newest export batch first. Aspect ratios run 1:1, 3:4, 4:3 and
- * a 2984×3824, which is what makes the masonry columns stagger.
+ * Fourteen pieces: the eight digital ones, newest export batch first, then
+ * six physical pieces added in December 2026. Aspect ratios run 1:1,
+ * 3:4, 4:3 and near-square, which is what makes the masonry columns stagger.
  */
 export const artPieces: ArtPiece[] = [
   {
@@ -129,16 +132,16 @@ export const artPieces: ArtPiece[] = [
     src: "/art/garden.jpg",
     width: 3024,
     height: 4032,
-    alt: "A dense tangled garden in deep purple, blue and magenta, drawn entirely in heavy black outline. Two giant hands reach in from the edges, one with an eye opening in its palm. A rope bridge carries a snail across the middle, and mushrooms, berries and flowers crowd the foreground.",
+    alt: "",
   },
   {
     slug: "hells-trip",
-    title: "Hell's Trip",
+    title: "untitled",
     medium: "Digital illustration",
     src: "/art/hells-trip.jpg",
     width: 3024,
     height: 4032,
-    alt: "A house built from a stack of grinning skulls under a blue mushroom cap, against a sky of banded purple cloud. A small red devil looks out of the wooden door, water pours from the eye sockets, and a zipper runs up the hillside below, open and spilling flowers and pills.",
+    alt: "",
   },
   {
     slug: "skulls",
@@ -147,43 +150,97 @@ export const artPieces: ArtPiece[] = [
     src: "/art/skulls.jpg",
     width: 2984,
     height: 3824,
-    alt: "An isometric diorama inside a glass display case. Two cube-shaped skulls sit on a grey base, one leaking red from its crown, the other topped by a grey frog, joined by a tongue stretched between them. A small brass plaque on the plinth reads 'But What If?'.",
+    alt: "",
   },
   {
     slug: "the-watcher",
-    title: "The Watcher",
+    title: "untitled",
     medium: "Digital illustration",
     src: "/art/the-watcher.jpg",
     width: 2732,
     height: 2048,
-    alt: "A crowned skull leaning over the top of a split planet, long fingers curled around both halves. In the gap between them is an orange sun with a wide grin and three eyes stitched shut with pale thread.",
+    alt: "",
   },
   {
     slug: "all-seeing",
-    title: "All Seeing",
+    title: "untitled",
     medium: "Digital illustration",
     src: "/art/all-seeing.png",
     width: 2160,
     height: 2160,
-    alt: "A symmetrical face filling the whole square in lilac, cornflower blue and black. A single round eye high on the forehead weeps dark streaks down over two more weeping eyes, a blue teardrop hangs over bared square teeth, and a pale hand enters from the top right corner.",
+    alt: "",
   },
   cradledFortress,
   {
     slug: "oni",
-    title: "Oni",
+    title: "untitled",
     medium: "Digital illustration",
     src: "/art/oni.png",
     width: 2160,
     height: 2160,
-    alt: "A grinning oni mask filling the square: three yellow eyes, pale curved horns, a long red nose and a wide coral-pink mouth full of uneven fangs, against a sage green background.",
+    alt: "",
   },
   {
     slug: "moon",
-    title: "Moon",
+    title: "untitled",
     medium: "Digital illustration",
     src: "/art/moon.png",
     width: 2732,
     height: 2048,
-    alt: "A pale blue cratered crescent moon wearing oversized black sunglasses that hang down off its face, with a long hooked nose and a small open mouth.",
+    alt: "",
+  },
+  {
+    slug: "fisher-pot",
+    title: "Fisher",
+    medium: "Acrylic on ceramic",
+    src: "/art/fisher-pot.jpg",
+    width: 2250,
+    height: 3000,
+    alt: "",
+  },
+  {
+    slug: "flood-mtg-alter",
+    title: "Flood",
+    medium: "Acrylic on card",
+    src: "/art/flood-mtg-alter.jpg",
+    width: 2250,
+    height: 3000,
+    alt: "",
+  },
+  {
+    slug: "gum-wrapped",
+    title: "Gum Wrapped",
+    medium: "Mixed media",
+    src: "/art/gum-wrapped.jpg",
+    width: 2250,
+    height: 2202,
+    alt: "",
+  },
+  {
+    slug: "lighter-case",
+    title: "Lighter Case",
+    medium: "Sewn denim",
+    src: "/art/lighter-case.jpg",
+    width: 2250,
+    height: 3000,
+    alt: "",
+  },
+  {
+    slug: "lino-print",
+    title: "Lino Prints",
+    medium: "Linoleum print",
+    src: "/art/lino-print-collection.jpg",
+    width: 2250,
+    height: 3000,
+    alt: "",
+  },
+  {
+    slug: "morel-mushroom",
+    title: "Morel Mushroom",
+    medium: "Acrylic on canvas",
+    src: "/art/morel-mushroom.jpg",
+    width: 1990,
+    height: 2930,
+    alt: "",
   },
 ];
