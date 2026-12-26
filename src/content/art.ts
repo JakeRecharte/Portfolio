@@ -56,7 +56,7 @@ export type ArtPiece = {
    *
    * These are data, not design values, so they are exempt from DESIGN.md's
    * no-new-values rule for the same reason the Apple Picker poster's
-   * `aspect-[8/5]` is (DESIGN.md §3).
+   * `aspect-[16/9]` is (DESIGN.md §3).
    */
   width: number;
   height: number;

@@ -19,10 +19,10 @@ import Icon from "../Icon";
  */
 
 /** `defaultScreenWidthWeb` / `defaultScreenHeightWeb` in the Unity project. */
-const ASPECT = "aspect-[8/5]";
+const ASPECT = "aspect-[16/9]";
 
 /** Transfer size of the build, from `scripts/build-apple-picker.sh`. */
-const DOWNLOAD = "16 MB";
+const DOWNLOAD = "14 MB";
 
 export default function ApplePickerDemo() {
   const [playing, setPlaying] = useState(false);
@@ -48,7 +48,7 @@ export default function ApplePickerDemo() {
             Play it here
           </span>
           {/* Said up front rather than discovered: this is a real download,
-              and on a phone there is nothing to aim the baskets with. */}
+              and on a phone there is nothing to aim the plant with. */}
           <span className="text-center font-mono text-xs text-white/35">
             {DOWNLOAD} Unity build · needs a mouse or trackpad
           </span>

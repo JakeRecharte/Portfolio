@@ -16,12 +16,20 @@
 #
 #   ./scripts/build-apple-picker.sh
 #
+# Unity won't open a project twice, so close the editor first, or build from a
+# clean clone, which also guarantees the build is exactly a commit:
+#
+#   git clone https://github.com/JakeRecharte/Apple-Picker /some/dir
+#   APPLE_PICKER_PROJECT=/some/dir ./scripts/build-apple-picker.sh
+#
+# The committed build is Apple-Picker@0c537d2.
+#
 # Takes several minutes: the first WebGL build compiles the whole engine
 # through IL2CPP and Emscripten.
 
 set -euo pipefail
 
-PROJECT="${APPLE_PICKER_PROJECT:-$HOME/Unity Projects/Apple Picker}"
+PROJECT="${APPLE_PICKER_PROJECT:-$HOME/Shatterd Minds/Projects/Unity Projects/Apple Picker}"
 UNITY="${UNITY_BIN:-/Applications/Unity/Unity-6000.5.11f1/Unity.app/Contents/MacOS/Unity}"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$REPO/public/demos/apple-picker"
@@ -53,7 +61,11 @@ APPLE_PICKER_WEBGL_OUT="$OUT" "$UNITY" \
   -buildTarget WebGL \
   -logFile "$LOG"
 
-# Unity's Minimal template hardcodes a 960x600 canvas in px, which inside an
+# Burst writes its debug symbols next to the build, in a folder whose own name
+# says not to publish it. Everything under public/ is published.
+rm -rf "$OUT"/*_BurstDebugInformation_DoNotShip
+
+# Unity's Minimal template hardcodes the canvas size in px, which inside an
 # iframe either overflows a narrow column or floats in a letterbox. We serve
 # this in our own frame, so the page around the canvas is ours: it fills,
 # matches the site's black, reports loading progress, and fails with readable
@@ -84,7 +96,7 @@ cat > "$OUT/index.html" <<'HTML'
          drawing buffer at the moment the WebGL context is created, which is
          not what Unity's own template does. CSS still stretches it to fill
          the frame. -->
-    <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+    <canvas id="unity-canvas" width="960" height="540" tabindex="-1"></canvas>
     <p id="loading">Loading…</p>
     <script src="Build/apple-picker.loader.js"></script>
     <script>

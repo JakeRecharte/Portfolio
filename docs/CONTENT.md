@@ -427,34 +427,45 @@ Ordered newest first, as the CV has them. "Repo" = verified public GitHub repo.
     quietly using whichever is larger.
 
 **Apple Picker, September 2026**
-- **Not on the CV and has no README.** Everything here was read off the repo
-  source on 2026-10-13; treat the repo as the source of record for this one.
-- A Unity arcade game in C# (URP, TextMesh Pro UI): a tree drifts left and
-  right overhead dropping apples, the player slides a stack of baskets with the
-  mouse to catch them, a miss destroys one basket and clears the field, and
-  running out of baskets reloads the scene.
-- Six hand-written scripts: `Apple`, `ApplePicker`, `AppleTree`, `Basket`,
-  `ScoreCounter`, `HighScore`. (The repo's large C#/ShaderLab line counts are
-  mostly the vendored TextMesh Pro samples, not his code.)
+- **Not on the CV.** Everything here was read off the repo source, first on
+  2026-10-13 and again on 2026-12-25 at `0c537d2`; treat the repo as the source
+  of record for this one.
+- A Unity arcade game in C# (URP, TextMesh Pro UI). Reskinned 2026-12-25: a hose
+  slides left and right overhead dripping water, and the player moves one potted
+  plant with the mouse to catch it. A catch is 100 points. A miss costs one of
+  **four lives** and clears the field, and the plant loses a branch each time, so
+  it is the life counter. Losing the fourth reloads the scene.
+- Eight scripts: `Apple`, `ApplePicker`, `AppleTree`, `Basket`, `ScoreCounter`,
+  `HighScore`, `DirectionAnimator`, `PixelView`. The names predate the reskin:
+  `AppleTree` is the hose, `Apple` a drop, `Basket` the plant. The site no longer
+  calls them hand-written, because the December commits are co-authored with
+  Claude. (The repo's large C#/ShaderLab line counts are mostly the vendored
+  TextMesh Pro samples.)
 - **The part that isn't in the standard build of this game** is the difficulty
-  ramp in `AppleTree`: `treeSpeedRampRate` scales the tree's speed every frame
+  ramp in `AppleTree`: `treeSpeedRampRate` scales the hose's speed every frame
   and `gravityRampRate` adds downward gravity over time, so it gets harder the
   longer you last. That is the detail worth leading with.
-- High score is a `static int`, so it survives a scene reload but not relaunch.
-  **don't describe it as persistent.**
+- The game's README says it started from the Apple Picker prototype in Jeremy
+  Gibson Bond's *Introduction to Game Design, Prototyping, and Development* (3rd
+  ed., chapter 29). The site doesn't mention the book. See §8.
+- The sprites are Aseprite files. Who drew them isn't recorded, so the site says
+  "made in Aseprite" and nothing more. See §8.
+- **The score font needs its credit.** NT Pixel No. 1 by NT654321 is CC BY-SA 3.0
+  and ships inside the build, so the credit in `detail` stays while the font does.
+- High score is a `static int`, so it survives a new round but not a reload or
+  closing the dialog. **Don't describe it as persistent.** A saved top 10 with
+  name entry is Apple-Picker#2, not built yet.
 - Tech: Unity, C#, URP.
-- Repo: https://github.com/JakeRecharte/Apple-Picker, no README. See §8.
+- Repo: https://github.com/JakeRecharte/Apple-Picker. See §8.
 - **Playable on the site since 2026-10-14**, as the real Unity project built
-  to WebGL by `scripts/build-apple-picker.sh` into `public/demos/apple-picker/`.
-  Source project: `~/Unity Projects/Apple Picker` (Unity 6000.5.11f1), which
-  is outside this repo. Only the build output is committed.
-- Read off the source while building it: the game is **mouse-driven**
-  (`Input.mousePosition` in `Basket.Update`), so it cannot be played on a
-  phone. The poster says so before the download starts.
-- **`Physics.gravity` is never reset, see §8.** `AppleTree.Update` does
-  `Physics.gravity += Vector3.down * gravityRampRate * Time.deltaTime`, and
-  `Physics.gravity` is a global that survives `SceneManager.LoadScene`. In the
-  editor, leaving play mode resets it; in a browser tab nothing does.
+  to WebGL by `scripts/build-apple-picker.sh` into `public/demos/apple-picker/`,
+  and rebuilt 2026-12-25 from `0c537d2`. The Unity 6000.5.11f1 project is outside
+  this repo. Only the build output is committed.
+- The game is **mouse-driven** (`Input.mousePosition` in `Basket.Update`), so it
+  cannot be played on a phone. The poster says so before the download starts.
+- Gravity resets between rounds as of `0c537d2`: `AppleTree` restores
+  `Physics.gravity` in `OnDestroy`. Measured in the build over three rounds, the
+  first drop's fall time came back to 783–784ms each time.
 - Likely the 3D Game Design course listed as in progress (§2.2), but the repo
   doesn't say so and neither does the CV, so the site doesn't claim it. See §8.
 
@@ -732,7 +743,7 @@ gone. Labels must be two words, ≤10 chars each (§5).
 | `BoulderBuddy` | TypeScript, PLpgSQL | ok but stale | describes AsyncStorage + "coming soon" features the CV says shipped |
 | `Trading-Model` | Python | thin | typos; says "Assignment for CS450" |
 | `Machine-Learning` | Jupyter | **none** | desc: "name will be updated when we have a team/project name" |
-| `Apple-Picker` | C#, ShaderLab, HLSL | **none** | Unity; **on the site since 2026-10-13**, the only project whose copy comes from source, not the CV |
+| `Apple-Picker` | C#, ShaderLab, HLSL | good | Unity; **on the site since 2026-10-13**, the only project whose copy comes from source, not the CV |
 | `CS460` | n/a | **none** | empty; "Assignments for my SDSU CS460 Algorithms Class" |
 
 **`github.com/JakeRecharte/Portfolio` returns 404**: it is private or doesn't
@@ -969,18 +980,9 @@ left, roughly in order of how much they block.
     claim. Related: the test **R² is 0.006**, which the dialog also states.
     Tell me if you'd rather that came off, though I'd keep it.
 
-14. **Apple Picker's gravity never resets between rounds, and the live demo
-    makes that visible.** `AppleTree.Update` adds to `Physics.gravity` every
-    frame, but `Physics.gravity` is a global that `SceneManager.LoadScene`
-    does not restore. Leaving play mode resets it in the editor, which is why
-    it has never shown up, in a browser tab nothing does. At
-    `gravityRampRate = 0.2`, a one-minute round leaves gravity at about -22
-    against a default of -9.81, so round two starts twice as fast and round
-    four is unplayable. The demo ships as-is because the first playthrough is
-    the honest one and it is your game, not mine to change. The fix is one
-    line in `ApplePicker.Start()` (`Physics.gravity = new Vector3(0, -9.81f,
-    0);`), and I'd take it: a visitor who dies once and retries is the common
-    case, and right now that visitor gets a broken game. Say the word.
+14. ~~**Apple Picker's gravity never resets between rounds.**~~ **Closed
+    2026-12-25.** You fixed it in the game (`AppleTree` puts `Physics.gravity`
+    back when a round ends), and the rebuilt demo has the fix (§2.4).
 
 15. **Two real gaps in `cwg` itself, found by building the demo.** Both are
     package bugs, not site problems, and both have a fix worth upstreaming:
@@ -1059,12 +1061,12 @@ left, roughly in order of how much they block.
 13. Screenshots or screen recordings for any of the five projects (`TODO.md`
     Phase 3 has a media task open). The hackathon car and the parcel map are
     the two most visual.
-14. **Apple Picker needs a README**: it's on the site now and it's the only
-    tile that sends a recruiter to a repo with no explanation at all. I can
-    write one from the source in a few minutes; say the word. Two things only
-    you know: is it for the 3D Game Design course (the site doesn't claim it
-    either way), and is there anything beyond the difficulty ramp that's yours
-    rather than the standard build of this game?
+14. ~~**Apple Picker needs a README.**~~ **Closed 2026-12-26.** You wrote one and
+    merged it to `main` with the new art, so the tile links to the same version
+    the demo runs. Three things only you know: did you draw the sprites yourself,
+    do you want the site to credit the book the game started from the way the
+    README does, and is it for the 3D Game Design course? The site doesn't claim
+    any of the three.
 15. **Avalanche is parked, not dropped.** To put it back: a link (collection
     page, explorer, anything that still resolves), whether the contracts are
     anywhere public, and one sentence on what *you* built versus what the team

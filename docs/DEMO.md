@@ -110,7 +110,7 @@ doesn't cover the patches or the page, which were checked in a browser by hand.
 A demo that downloads megabytes doesn't start downloading because a dialog
 opened. It renders a poster with the cost on it and waits for a click, and the
 poster also names anything the visitor needs that they might not have. Apple
-Picker is 16MB and wants a mouse, so it says both before you click it.
+Picker is 14MB and wants a mouse, so it says both before you click it.
 
 ### 2.6 Mount only while open
 
@@ -141,7 +141,7 @@ backtest and not advice, and that its edge is an average over noise.
 | Demo | What actually runs | Comes from | Payload | Rebuild |
 | --- | --- | --- | --- | --- |
 | AI Trading Model | 200-tree forest, walked in TypeScript | exported from the repo's pipeline | 469KB + 107KB gzipped | `python scripts/export-trading-demo.py` |
-| Apple Picker | the Unity build, as WebAssembly | `~/Unity Projects/Apple Picker` | 16MB | `./scripts/build-apple-picker.sh` |
+| Apple Picker | the Unity build, as WebAssembly | `JakeRecharte/Apple-Picker` at `0c537d2` | 14MB | `./scripts/build-apple-picker.sh` |
 | CWG | the real `cwg` wheel, under Pyodide | PyPI, vendored | 72KB + Pyodide from CDN | re-vendor the wheel |
 | Permit Paragons | the team's own frontend | their repo at `ed392b2` | 1.5MB | `./scripts/build-permit-paragons.sh` |
 | Clearline | the team's own dispatch board, as static files | `JakeRecharte/USC-Dual-Hacks` at `10fb4ea` | 1.1MB + 1.7MB map tiles | `./scripts/build-usc-dual-hacks.sh` |
@@ -155,9 +155,13 @@ content change as well as a code change.
 
 **Apple Picker.** `PortfolioWebGLBuild.cs` lives in the game's own project so
 the build settings are in version control rather than in someone's Build
-Settings window. Gzip plus a JS decompression fallback took it from 48MB to
-16MB and keeps it working on a host that sets no `Content-Encoding`. Unity 6
-is WebGL 2 only, so there's no API to fall back to.
+Settings window. Gzip plus a JS decompression fallback took the first build from
+48MB to 16MB, and keeps it working on a host that sets no `Content-Encoding`.
+Unity 6 is WebGL 2 only, so there's no API to fall back to. Rebuilt 2026-12-25
+from `0c537d2`, which swaps the apples and baskets for
+water drops and a potted plant, moves to 960×540, and comes out at 14MB. The
+editor locks its project, so build from a clean clone when it's open. The script's
+header has the two commands.
 
 **CWG.** Pyodide loads CPython as WebAssembly and micropip installs the real
 wheel, vendored here so PyPI isn't a runtime dependency. Two things were
@@ -266,8 +270,9 @@ Those are fine on a project, they just don't go in a demo pane.
   have landed by about 11:15. That's the team's pacing, left alone, and the guide says so.
 - **Pyodide comes from jsdelivr**, the only live third-party dependency on the
   site that isn't Permit Paragons. Self-hosting it is about 12MB in git.
-- **Apple Picker is 16MB in git history**, permanently. Fine for one demo, not
-  for five. `TODO.md` lists the ways to trim it.
+- **Apple Picker costs about 15MB of git history per rebuild**, permanently: 16MB
+  for the first and 14MB for the second. Batch game changes before rebuilding.
+  `TODO.md` lists the ways to trim it.
 - **No demo rebuild is automated.** The contribution graph already proves the
   pattern works: a scheduled Action re-runs its script and commits only when
   the output actually changed. The trading export and the `cwg` wheel could

@@ -249,7 +249,7 @@ Three rules hold it:
    where it is not wrapped around it.
 3. **An aspect ratio is content, not design.** A piece's `width`/`height` come
    from the file and ride in an inline `style`, on the same exemption the Apple
-   Picker poster's `aspect-[8/5]` takes in §3. A piece with no file yet draws
+   Picker poster's `aspect-[16/9]` takes in §3. A piece with no file yet draws
    an empty frame at its real ratio rather than a broken image, so the layout
    while the page is placeholder is the layout it will ship with.
 
@@ -556,14 +556,14 @@ click, never before:
 
 | Part | Classes |
 | --- | --- |
-| Frame | `aspect-[8/5] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]` |
+| Frame | `aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]` |
 | Poster | `group flex h-full w-full flex-col items-center justify-center gap-3 p-6 transition-colors hover:bg-white/[0.07]` |
 | Play control | the §2.3 pill button, with `<Icon name="Play" className="size-4 text-accent" />` |
 | Cost line | `font-mono text-xs text-white/35` |
 | Player | `<iframe className="h-full w-full border-0">` |
 
-The aspect ratio is the build's, not a design choice. `aspect-[8/5]` is Apple
-Picker's 960×600 `defaultScreenWidthWeb`. A different build gets a different
+The aspect ratio is the build's, not a design choice. `aspect-[16/9]` is Apple
+Picker's 960×540 `defaultScreenWidthWeb`. A different build gets a different
 ratio, and that is the one place a demo may introduce a value without adding
 it here.
 

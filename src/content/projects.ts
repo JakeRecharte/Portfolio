@@ -204,20 +204,22 @@ export const otherProjects: Project[] = [
     devpostUrl: "https://devpost.com/software/lightning-mcshower",
   },
   {
-    // Written from the repo itself (CONTENT.md §4), since there is no README
-    // the CV doesn't list it. The difficulty ramp is the part that isn't in
-    // the standard build of this game: `treeSpeedRampRate` scales the tree's
-    // speed every frame and `gravityRampRate` adds downward gravity over time.
+    // Written from the repo itself (CONTENT.md §2.4), since the CV doesn't list
+    // it. The difficulty ramp is the part that isn't in the standard build of
+    // this game: `treeSpeedRampRate` scales the hose's speed every frame and
+    // `gravityRampRate` adds downward gravity over time. The scripts kept their
+    // original names through the reskin, so `AppleTree` is the hose, `Apple` a
+    // drop of water and `Basket` the plant.
     slug: "apple-picker",
     title: "Apple Picker",
     kind: "PROJECT",
     period: "Sep 2026",
     blurb:
-      "A Unity arcade game in C#: a tree drifts overhead dropping apples into mouse-controlled baskets, and every miss costs a basket. I added a difficulty ramp that scales both tree speed and gravity the longer you last.",
+      "A Unity arcade game in C#: water drips from a moving hose, and you slide a potted plant under it with the mouse. I added a difficulty ramp that scales both hose speed and gravity the longer you last.",
     detail: [
-      "A Unity arcade game. A tree drifts left and right overhead dropping apples, and you slide a stack of baskets under them with the mouse. Miss one and you lose a basket and the field clears; run out and the scene reloads.",
-      "Six hand-written C# scripts (Apple, ApplePicker, AppleTree, Basket, ScoreCounter and HighScore) on URP with a TextMesh Pro interface.",
-      "The part you won't find in the standard build of this game is the difficulty ramp in AppleTree: treeSpeedRampRate scales the tree's speed every frame and gravityRampRate adds downward gravity over time, so it gets harder the longer you last.",
+      "A pixel-art arcade game. A hose slides back and forth overhead dripping water, and you move a potted plant along the ground to catch it. You get four lives, and the plant is the counter: every drop you miss costs it a branch.",
+      "Eight C# scripts on URP run the game, the sprite animations and the score, with art made in Aseprite. The score text is NT Pixel No. 1 by NT654321, used under CC BY-SA 3.0.",
+      "The part you won't find in the standard build of this game is the difficulty ramp: treeSpeedRampRate scales the hose's speed every frame and gravityRampRate adds downward gravity over time, so it gets harder the longer you last.",
     ],
     tech: ["Unity", "C#", "URP"],
     repoUrl: "https://github.com/JakeRecharte/Apple-Picker",
@@ -225,11 +227,11 @@ export const otherProjects: Project[] = [
       key: "apple-picker",
       label: "The Unity build, playable",
       guide: [
-        "Move the mouse to slide the stack of baskets along the bottom. Every apple caught is 100 points.",
-        "A miss destroys one basket and clears the field. Run out of baskets and the scene reloads from the start.",
-        "Last a while and feel it tighten: treeSpeedRampRate scales the tree's speed every frame and gravityRampRate keeps adding downward gravity, so the apples fall faster the longer you survive.",
+        "Move the mouse to slide the plant along the ground. Every drop that lands in the pot is 100 points.",
+        "A drop that hits the ground costs one of your four lives, takes a branch off the plant and clears the field. Lose all four and a new round starts.",
+        "Last a while and feel it tighten: treeSpeedRampRate scales the hose's speed every frame and gravityRampRate keeps adding downward gravity, so the drops fall faster the longer you survive.",
       ],
-      note: "This is the actual Unity project compiled to WebAssembly and running in the page, not a recording. It's mouse-driven, so you'll want a trackpad or a mouse; there's nothing to aim with on a phone.",
+      note: "This is the actual Unity project compiled to WebAssembly and running in the page, not a recording. It's mouse-driven, so you'll want a trackpad or a mouse; there's nothing to aim with on a phone. The high score isn't saved: it lasts until you close this.",
     },
   },
   {

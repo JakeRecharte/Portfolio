@@ -202,9 +202,15 @@ input the demo cannot precompute.
       behind a click-to-play poster so the bundle never touches the homepage's
       critical path. Gzip + JS decompression fallback took it from **48MB to
       16MB** and keeps it working on a host that sets no Content-Encoding.
-      Two things still open:
-      - **Gravity never resets between rounds**: CONTENT.md §8.14. One line
-        in the game fixes it; it is Jake's call.
+      - Rebuilt 2026-12-25 from `Apple-Picker@0c537d2` for issue #16: new
+        water and plant art, four lives on one plant, 960×540, and 14MB. Played
+        through in Chrome on the dev server with no console errors.
+      - ~~Gravity never resets between rounds.~~ Fixed in that build
+        (CONTENT.md §8.14).
+      - **High scores with name entry are still to come.** The rest of issue #16
+        waits on [Apple-Picker#2](https://github.com/JakeRecharte/Apple-Picker/issues/2),
+        then needs another rebuild. Until then the high score is lost when the
+        dialog closes, and the demo's note says so.
       - **Safari can fail to start it** (reported 2026-10-14 on the live
         site): `GLctx.createShader` returns null and Emscripten's glue
         dereferences it, which is the symptom of a lost WebGL 2 context,
@@ -229,8 +235,8 @@ input the demo cannot precompute.
         every use of it failed silently. Renamed to `statusEl`. Worth
         remembering for any future demo page: at top-level scope in a
         browser, `status`, `name`, `length` and `origin` are not free names.
-- [ ] Revisit the 16MB in git once there are two or three builds in here. The
-      options, in order of how much they cost: Brotli plus Content-Encoding
+- [ ] Revisit the build's size in git (16MB, then 14MB) once there are two or
+      three builds in here. The options, in order of how much they cost: Brotli plus Content-Encoding
       headers once the site is on Vercel (~13MB, and the fast native decode
       instead of the JS fallback), dropping `TextMesh Pro/Examples & Extras`
       from the game project (most of the 6.6MB `.data`), or Git LFS.
